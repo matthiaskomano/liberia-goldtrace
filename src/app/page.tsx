@@ -3,8 +3,6 @@ import { connection } from 'next/server';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  User,
-  Landmark,
   ArrowRight,
   QrCode,
   ShieldCheck,
@@ -17,9 +15,9 @@ import {
   Package,
   ArrowLeftRight,
   Mail,
-  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PublicNavbar } from '@/components/layout/public-navbar';
 import { createClient } from '@/lib/supabase/server';
 
 async function getPublicImpactStats() {
@@ -163,96 +161,9 @@ const HOW_IT_WORKS_STEPS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F4F7FB] text-[#0B1E36]">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/images/logo.png"
-              alt="Liberia GoldTrace Logo"
-              width={56}
-              height={56}
-              className="h-14 w-14 rounded-xl object-contain"
-              priority
-            />
-            <div className="leading-tight">
-              <p className="text-base font-extrabold tracking-tight text-[#0B1E36]">
-                Liberia <span className="text-[#D99B16]">GoldTrace</span>
-              </p>
-              <p className="text-[11px] font-medium text-slate-500">
-                Digital Gold Traceability Platform
-              </p>
-            </div>
-          </Link>
-
-          {/* Center Nav Links */}
-          <nav className="hidden items-center gap-1 lg:flex">
-            <Link
-              href="/"
-              className="rounded-lg bg-[#0B66D1] px-3.5 py-1.5 text-sm font-semibold text-white"
-            >
-              Home
-            </Link>
-            <a
-              href="#about"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              About
-            </a>
-            <a
-              href="#features"
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Features <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
-            </a>
-            <a
-              href="#how-it-works"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              How It Works
-            </a>
-            <Link
-              href="/scanner"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Verify Gold
-            </Link>
-            <a
-              href="#partners"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Partners
-            </a>
-            <Link
-              href="/contact"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Contact
-            </Link>
-          </nav>
-
-          {/* Right Auth Actions */}
-          <div className="flex items-center gap-2.5">
-            <Link href="/login">
-              <Button
-                variant="outline"
-                className="rounded-full border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-[#0B1E36] hover:bg-slate-100 sm:text-sm"
-              >
-                <User className="mr-1.5 h-4 w-4 text-[#0B1E36]" />
-                Login
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button className="rounded-full bg-[#F5C542] px-4 text-xs font-bold text-[#0B1E36] shadow-xs hover:bg-[#e5b532] sm:text-sm">
-                <Landmark className="mr-1.5 h-4 w-4" />
-                Register Organization
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen overflow-x-hidden bg-[#F4F7FB] text-[#0B1E36]">
+      {/* Responsive Top Navigation */}
+      <PublicNavbar />
 
       {/* Hero Section with Background Image */}
       <section className="relative overflow-hidden bg-gradient-to-r from-[#F4F8FD] via-[#F7FAFE] to-[#EEF4FB]">
@@ -274,15 +185,15 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:py-20">
-          <div className="max-w-xl space-y-5">
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0B1E36] sm:text-5xl">
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:py-20">
+          <div className="max-w-xl space-y-4 sm:space-y-5">
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1E36] sm:text-5xl">
               Digital <span className="text-[#EAB308]">Gold</span> Traceability
               <br />
               and Responsible Mining
             </h1>
 
-            <p className="text-lg font-bold text-[#0B66D1] sm:text-xl">
+            <p className="text-base font-bold text-[#0B66D1] sm:text-xl">
               Transparent. Secure. Sustainable.
             </p>
 
@@ -291,11 +202,11 @@ export default function HomePage() {
               ensure responsible mining in Liberia.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link href="/dashboard">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href="/dashboard" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="rounded-full bg-[#0B66D1] px-6 text-sm font-semibold text-white shadow-sm hover:bg-[#0954ad]"
+                  className="w-full rounded-full bg-[#0B66D1] px-6 text-sm font-semibold text-white shadow-sm hover:bg-[#0954ad] sm:w-auto"
                 >
                   <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -304,11 +215,11 @@ export default function HomePage() {
                 </Button>
               </Link>
 
-              <Link href="/scanner">
+              <Link href="/scanner" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-[#0B66D1] bg-white px-6 text-sm font-semibold text-[#0B1E36] hover:bg-blue-50"
+                  className="w-full rounded-full border-[#0B66D1] bg-white px-6 text-sm font-semibold text-[#0B1E36] hover:bg-blue-50 sm:w-auto"
                 >
                   <QrCode className="mr-2 h-4 w-4 text-[#0B66D1]" />
                   Verify a Gold Batch
@@ -320,8 +231,8 @@ export default function HomePage() {
       </section>
 
       {/* 5 Feature Highlight Cards */}
-      <section id="features" className="relative z-10 mx-auto -mt-6 max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+      <section id="features" className="relative z-10 mx-auto -mt-4 max-w-7xl px-4 sm:-mt-6 sm:px-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {FEATURE_CARDS.map((card) => (
             <div
               key={card.title}
@@ -345,7 +256,7 @@ export default function HomePage() {
       <section id="about" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-12">
           {/* About Card (Left 7 cols) */}
-          <div className="grid gap-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:grid-cols-12 lg:col-span-7">
+          <div className="grid gap-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:grid-cols-12 sm:p-6 lg:col-span-7">
             <div className="space-y-4 sm:col-span-7">
               <div className="h-1 w-10 rounded-full bg-[#EAB308]" />
               <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1E36]">
@@ -371,7 +282,7 @@ export default function HomePage() {
                 alt="Liberia Flag Map"
                 width={110}
                 height={110}
-                className="h-24 w-auto shrink-0 object-contain drop-shadow-xs"
+                className="h-20 w-auto shrink-0 object-contain drop-shadow-xs sm:h-24"
               />
               <p className="text-left text-sm font-extrabold leading-snug text-[#0B1E36] sm:text-base">
                 A Transparent Gold Sector for a Stronger Liberia
@@ -403,7 +314,7 @@ export default function HomePage() {
 
       {/* How It Works (5-Step Flow) */}
       <section id="how-it-works" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
-        <div className="grid items-center gap-6 lg:grid-cols-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
           <div className="space-y-3 lg:col-span-2">
             <div className="h-1 w-10 rounded-full bg-[#EAB308]" />
             <h2 className="text-xl font-extrabold text-[#0B1E36]">How It Works</h2>
@@ -421,7 +332,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-10 lg:flex lg:items-stretch lg:gap-2.5">
+          <div className="grid gap-7 pt-2 sm:grid-cols-2 lg:col-span-10 lg:flex lg:items-stretch lg:gap-2.5 lg:pt-0">
             {HOW_IT_WORKS_STEPS.map((item, idx) => (
               <div key={item.step} className="flex flex-1 items-center gap-2.5">
                 <div className="relative flex h-full w-full flex-col items-center rounded-2xl border border-slate-200/80 bg-white px-4 pb-5 pt-7 text-center shadow-xs">
@@ -455,67 +366,68 @@ export default function HomePage() {
       {/* Our Partners Strip */}
       <section
         id="partners"
-        className="border-t border-slate-200 bg-white py-7"
+        className="border-t border-slate-200 bg-white py-8"
       >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
           <p className="text-sm font-extrabold text-[#0B1E36]">Our Partners</p>
 
-          {/* UNDP + Mine-Tech UniPod */}
-          <div className="flex items-center gap-3">
-            <Image
-              src="/images/undp-logo.png"
-              alt="UNDP Logo"
-              width={36}
-              height={48}
-              className="h-11 w-auto object-contain"
-            />
-            <div className="leading-tight">
-              <p className="text-xs font-bold text-[#0B1E36]">Mine-Tech UniPod</p>
-              <p className="text-[10.5px] text-slate-500">
-                Pan-African Exploration Technology Programme
+          <div className="grid gap-5 sm:grid-cols-3 lg:flex lg:items-center lg:gap-8">
+            {/* UNDP + Mine-Tech UniPod */}
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/undp-logo.png"
+                alt="UNDP Logo"
+                width={36}
+                height={48}
+                className="h-11 w-auto shrink-0 object-contain"
+              />
+              <div className="leading-tight">
+                <p className="text-xs font-bold text-[#0B1E36]">Mine-Tech UniPod</p>
+                <p className="text-[10.5px] text-slate-500">
+                  Pan-African Exploration Technology Programme
+                </p>
+              </div>
+            </div>
+
+            {/* Government of Liberia */}
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/images/liberia-coat-of-arms.png"
+                alt="Government of Liberia Coat of Arms"
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 object-contain"
+              />
+              <p className="text-xs font-bold leading-tight text-[#0B1E36]">
+                Government
+                <br />
+                of Liberia
               </p>
             </div>
-          </div>
 
-          {/* Government of Liberia */}
-          <div className="flex items-center gap-2.5">
-            <Image
-              src="/images/liberia-coat-of-arms.png"
-              alt="Government of Liberia Coat of Arms"
-              width={44}
-              height={44}
-              className="h-11 w-11 object-contain"
-            />
-            <p className="text-xs font-bold leading-tight text-[#0B1E36]">
-              Government
-              <br />
-              of Liberia
-            </p>
-          </div>
-
-          {/* Impact Tech Solutions LLC */}
-          <div className="flex items-center gap-2.5">
-            <Image
-              src="/images/impact-tech-logo.png"
-              alt="Impact Tech Solutions LLC Logo"
-              width={42}
-              height={42}
-              className="h-10 w-10 rounded-full object-contain"
-            />
-            <div className="leading-tight">
-              <p className="text-xs font-bold text-[#0B1E36]">
-                Impact Tech Solutions LLC
-              </p>
-              <p className="text-[10.5px] text-slate-500">
-                Innovating Today, Transforming Tomorrow.
-              </p>
+            {/* Impact Tech Solutions LLC */}
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/images/impact-tech-logo.png"
+                alt="Impact Tech Solutions LLC Logo"
+                width={42}
+                height={42}
+                className="h-10 w-10 shrink-0 rounded-full object-contain"
+              />
+              <div className="leading-tight">
+                <p className="text-xs font-bold text-[#0B1E36]">
+                  Impact Tech Solutions LLC
+                </p>
+                <p className="text-[10.5px] text-slate-500">
+                  Innovating Today, Transforming Tomorrow.
+                </p>
+              </div>
             </div>
           </div>
 
           <p className="text-xs font-bold italic text-[#0B66D1]">
             Together for a Transparent
-            <br />
-            and Responsible Gold Sector
+            <br className="hidden lg:inline" /> and Responsible Gold Sector
           </p>
         </div>
       </section>
@@ -564,7 +476,7 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="mt-5 flex flex-col items-center justify-between gap-2 text-[11px] text-slate-400 sm:flex-row">
+          <div className="mt-5 flex flex-col items-center justify-between gap-2 text-center text-[11px] text-slate-400 sm:flex-row sm:text-left">
             <p>&copy; 2026 Liberia GoldTrace. All rights reserved.</p>
             <p className="font-medium text-slate-300">
               Transparent Gold. A Prosperous Liberia.
