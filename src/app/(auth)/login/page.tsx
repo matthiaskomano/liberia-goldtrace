@@ -170,7 +170,7 @@ export default function LoginPage() {
 
         {/* Bottom Footer */}
         <div className="flex items-center justify-between border-t border-white/10 pt-4 text-[11px] text-slate-400">
-          <span>&copy; {new Date().getFullYear()} Liberia GoldTrace</span>
+          <span>&copy; 2026 Liberia GoldTrace</span>
           <span>UNDP Mine-Tech UniPod</span>
         </div>
       </aside>
