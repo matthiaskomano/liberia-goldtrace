@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   MapPin,
@@ -18,8 +18,11 @@ import {
   WifiOff,
   Landmark,
   ChevronDown,
+  LogOut,
+  Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { createClient } from '@/lib/supabase/client';
 import { AppRole, ROLE_LABELS } from '@/types/roles';
 import { getNavItemsForRole, NavItem } from '@/lib/rbac';
 
@@ -42,8 +45,10 @@ interface SidebarProps {
 
 export function Sidebar({ role, onNavigate }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const navItems = getNavItemsForRole(role);
   const [isOnline, setIsOnline] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     setIsOnline(navigator.onLine);
@@ -56,6 +61,15 @@ export function Sidebar({ role, onNavigate }: SidebarProps) {
       window.removeEventListener('offline', goOffline);
     };
   }, []);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    onNavigate?.();
+    router.push('/login');
+    router.refresh();
+  }
 
   return (
     <aside className="flex h-full w-64 flex-col bg-[#0B1E36] text-slate-200 select-none">
@@ -105,7 +119,7 @@ export function Sidebar({ role, onNavigate }: SidebarProps) {
         })}
       </nav>
 
-      {/* Bottom Panels: Offline/Online Card, Role Selector, UNDP UniPod Badge */}
+      {/* Bottom Panels: Offline/Online Card, Role Selector, Logout, UNDP UniPod Badge */}
       <div className="space-y-3.5 px-3.5 pb-4 pt-2">
         {/* Connectivity Status Card */}
         <div className="rounded-xl border border-slate-700/70 bg-[#122947] p-3">
@@ -143,6 +157,26 @@ export function Sidebar({ role, onNavigate }: SidebarProps) {
             <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
           </div>
         </div>
+
+        {/* Logout Button */}
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-300 transition-colors hover:border-red-500/50 hover:bg-red-500/20 hover:text-white disabled:opacity-60"
+        >
+          {loggingOut ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              Signing out...
+            </>
+          ) : (
+            <>
+              <LogOut className="h-3.5 w-3.5" />
+              Log Out
+            </>
+          )}
+        </button>
 
         {/* UNDP Mine-Tech UniPod Footer */}
         <div className="flex items-center gap-2.5 border-t border-slate-800 pt-3">
