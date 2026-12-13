@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bell, Menu, Search, User, LogOut, ChevronDown } from 'lucide-react';
+import { Bell, Menu, Search, User, LogOut, ChevronDown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -33,6 +33,7 @@ export function Topbar({
   const router = useRouter();
   const searchRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -56,6 +57,15 @@ export function Topbar({
       router.push(`/transactions?q=${encodeURIComponent(q)}`);
     } else {
       router.push(`/sites?q=${encodeURIComponent(q)}`);
+    }
+  }
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await signOutAction();
+    } catch {
+      setLoggingOut(false);
     }
   }
 
@@ -149,10 +159,19 @@ export function Topbar({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              className="cursor-pointer text-red-600 focus:text-red-600"
-              onClick={() => signOutAction()}
+              disabled={loggingOut}
+              className="cursor-pointer text-red-600 focus:bg-red-50 focus:text-red-700"
+              onClick={handleLogout}
             >
-              <LogOut className="mr-2 h-4 w-4" /> Sign Out
+              {loggingOut ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Signing out...
+                </>
+              ) : (
+                <>
+                  <LogOut className="mr-2 h-4 w-4" /> Log Out
+                </>
+              )}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
